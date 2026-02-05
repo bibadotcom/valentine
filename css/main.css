@@ -39,6 +39,24 @@ body {
   position: relative;
   transform: scale(0.9);
 }
+/* Sunflower Specific Positioning */
+.flower--sun {
+  left: 30%; /* Adjust this to move it left or right in the bouquet */
+  -webkit-animation: moving-flower-1 4s linear infinite;
+          animation: moving-flower-1 4s linear infinite;
+}
+
+/* Adjusting the center circle specifically for the sunflower center */
+.flower--sun .flower__white-circle::after {
+  background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.1) 0px, rgba(0,0,0,0.1) 2px, transparent 2px, transparent 10px);
+  opacity: 0.5;
+}
+
+/* Ensure the petals are yellow but keep your original shape */
+.flower--sun .flower__leaf {
+  background-image: linear-gradient(to top, #ffcc00, #ff9900) !important;
+  border-radius: 50% 50% 20% 20%; /* Slightly more 'sunflower' shaped but same logic */
+}
 
 .flower {
   position: absolute;
