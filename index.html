@@ -4,293 +4,336 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Will You Be My Valentine?</title>
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Google Fonts API link -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Arvo&display=swap" rel="stylesheet">
     <style>
+        /* 1. Floating Hearts Background */
         body {
             font-family: 'Arvo', cursive;
-            /* Adjustments to your existing CSS */
             text-align: center;
-            background-color: #ffd6e4;
+            background: #ffd6e4;
             color: #333;
             margin: 0;
             padding: 0;
+            overflow-x: hidden;
+            background-image: radial-gradient(#ffb6c1 1px, transparent 1px);
+            background-size: 30px 30px;
         }
+
+        /* 2. Frosted Glass Container */
+        #main-wrapper {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            margin: 40px auto;
+            padding: 40px 20px;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(255, 102, 153, 0.2);
+            border: 2px solid white;
+        }
+
         #header-bar {
-            background-color: #ff6699; /* Light pink background */
-            padding: 10px 0;
+            background-color: #ff6699; 
+            padding: 20px 0;
             color: white;
-            position: relative; /* Added */
-        }
-        #header-bar h2 {
-            margin: 0;
-            font-size: 24px;
-            font-weight: bold;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Adding text shadow for depth */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
-        /* Flower styles */
-        .flower {
-            position: absolute;
-            top: -10px;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #ff6699 20%, transparent 20%),
-                        radial-gradient(circle, #ffd6e4 20%, transparent 20%);
-            animation: float 3s ease-in-out infinite;
-        }
-        .flower:nth-child(1) {
-            left: 10%;
-        }
-        .flower:nth-child(2) {
-            left: 40%;
-        }
-        .flower:nth-child(3) {
-            left: 70%;
-        }
-        /* End of flower styles */
+        .bouncy { display: inline-block; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-        #container {
-            margin-top: 50px;
-            padding: 20px;
-            position: relative; /* Added */
-        }
         h1 {
-            color: red; /* Pink heading */
-            font-size: 34px;
-            margin-bottom: 28px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Adding text shadow for depth */
+            color: #ff0000; 
+            font-size: 36px;
+            margin-bottom: 25px;
+            font-weight: bold;
         }
-        .poem {
-            font-size: 18px;
-            margin-bottom: 10px;
-            color: #ff4081; /* Pink text */
+
+        .poem, #reason-display, #quiz-question {
+            font-size: 19px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #d81b60; 
+            min-height: 140px;
         }
+
+        /* Reason Box Styling */
+        #reason-box, #quiz-container {
+            display: none;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px dashed #ff6699;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* 3. Heartbeat "Yes" Button */
+        .btn-red {
+            padding: 15px 30px;
+            font-size: 20px;
+            background-color: #ff4081; 
+            border: none; 
+            color: white;
+            cursor: pointer;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
         .btn-pink {
             padding: 10px 20px;
-            font-size: 18px;
-            background-color: #ff6699; /* Light pink button */
-            border: 2px solid #ff4081; /* Pink border */
+            font-size: 16px;
+            background-color: #ff85a1; 
+            border: none;
             color: white;
             cursor: pointer;
-            border-radius: 5px;
-            transition: background-color 0.3s ease;
-            display: inline-block; /* Added */
-            margin: 5px; /* Added */
-        }
-        .btn-red {
-            padding: 10px 20px;
-            font-size: 18px;
-            background-color: #ff4081; /* Light pink button */
-            border: 2px solid #ff6699; /* Pink border */
-            color: white;
-            cursor: pointer;
-            border-radius: 5px;
-            transition: background-color 0.3s ease;
-            display: inline-block; /* Added */
-            margin: 5px; /* Added */
-        }
-        .btn-pink:hover {
-            background-color: #ff4d94; /* Darker pink on hover */
+            border-radius: 50px;
+            margin: 5px;
         }
 
-        .btn-red:hover {
-            background-color: #f92479; /* Darker pink on hover */
-        }
-        
-        #timer-caption {
-            margin-bottom: 10px;
-            font-size: 20px;
-            color: #ff4081; /* Pink timer text */
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); /* Adding text shadow for depth */
-        }
-        #timer-container {
-            margin: auto;
-            padding: 5px;
-            border: 2px solid #ff4081;
-            border-radius: 10px;
-            font-size: 22px;
-            color: #ff4081;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            max-width: 400px;
-            animation: pulse 1s infinite alternate; /* Adding pulsating animation */
-        }
-        .timer-unit {
-            margin: 5px; /* Reduced margin */
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .timer-label {
-            font-size: 10px;
-            font-weight: bold; /* Make the labels bold */
-            color: #666; /* Gray color */
-        }
-        .separator {
-            margin: 0 5px; /* Reduced margin */
-            font-size: 24px;
-            color: #ff4081; /* Pink timer text */
-        }
-
-        /* Animation keyframes */
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-            }
-            100% {
-                transform: scale(1.05);
-            }
-        }
-
-        /* Flower animation */
-        @keyframes float {
-            0% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-10px);
-            }
-            100% {
-                transform: translateY(0);
-            }
-        }
-
-        /* Style for the iframe */
-        #flower-frame {
-            /*border: 2px solid #ff4081; /* Pink border */
-            width: 300px;
-            height: 300px;
-            margin: 10px auto;
+        .btn-quiz {
             display: block;
+            width: 80%;
+            margin: 10px auto;
+            background-color: white;
+            color: #ff4081;
+            border: 2px solid #ff4081;
+            transition: 0.3s;
         }
 
-        /* Style for the footer */
+        .btn-quiz:hover {
+            background-color: #ff4081;
+            color: white;
+        }
+
+        #no-btn {
+            position: absolute;
+            transition: 0.2s ease;
+            z-index: 1000;
+            background-color: white;
+            color: #ff6699;
+            border: 2px solid #ff6699;
+        }
+
+        #timer-container {
+            margin: 30px auto;
+            padding: 15px;
+            background: white;
+            border-radius: 20px;
+            display: inline-flex;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .timer-unit span { font-size: 24px; font-weight: bold; color: #ff4081; }
+        .timer-label { font-size: 10px; color: #888; text-transform: uppercase; }
+
+        #date-invite-btn {
+            display: none; 
+            background: #4CAF50; 
+            color: white;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-decoration: none;
+        }
+
         footer {
             margin-top: 50px;
-            background-color: #ff6699; /* Light pink background */
+            background-color: #ff6699; 
             padding: 20px;
             color: white;
+            font-size: 14px;
         }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #ffd6e4; }
+        ::-webkit-scrollbar-thumb { background: #ff6699; border-radius: 10px; }
     </style>
 </head>
 <body>
+
     <div id="header-bar">
-        <h2> Will You Be My Valentine?<br>🌹💐🌷🌻</h2>
-        <div class="flower"></div>
-        <div class="flower"></div>
-        <div class="flower"></div>
-    </div>
-    <div id="container">
-        <h1>Your Attention Is Required!!</h1>
-        <div class="poem" id="poem-container">
-            <p>Roses are <span style="color: #ff6666;">red</span>, violets are blue,</p> <!-- Red accent -->
-            <p>Sugar is sweet, and so are you! 🌹</p>
-            <p>On this day, the question is mine,</p>
-            <p>Habiba Mariam, will you be my Valentine? ;)</p>
-        </div>
-
-        <span onclick="askValentine()" class="btn btn-red">Yes, I will! 💖</span>
-        <span onclick="showNextPoem()" class="btn btn-pink">Next</span>
-
-        <div id="timer-caption">
-            <p>How far we have come along! 💕</p>
-        </div>
-
-        <div id="timer-container">
-            <div class="timer-unit">
-                <div id="years">0</div>
-                <p class="timer-label">Years</p>
-            </div>
-            <div class="separator">:</div> <!-- Separator -->
-            <div class="timer-unit">
-                <div id="days">0</div>
-                <p class="timer-label">Days</p>
-            </div>
-            <div class="separator">:</div> <!-- Separator -->
-            <div class="timer-unit">
-                <div id="hours">0</div>
-                <p class="timer-label">Hours</p>
-            </div>
-            <div class="separator">:</div> <!-- Separator -->
-            <div class="timer-unit">
-                <div id="minutes">0</div>
-                <p class="timer-label">Minutes</p>
-            </div>
-            <div class="separator">:</div> <!-- Separator -->
-            <div class="timer-unit">
-                <div id="seconds">0</div>
-                <p class="timer-label">Seconds</p>
-            </div>
-        </div>
-
-        <!-- iframe to import flower.html -->
-        <iframe id="flower-frame" src="flower.html"></iframe>
+        <h2>Will You Be My Valentine? <br> 
+            <span class="bouncy">🌹</span> 
+            <span class="bouncy" style="animation-delay: 0.2s">💐</span> 
+            <span class="bouncy" style="animation-delay: 0.4s">🌷</span> 
+            <span class="bouncy" style="animation-delay: 0.6s">🌻</span>
+        </h2>
     </div>
 
-    <!-- Footer -->
+    <div id="main-wrapper">
+        <div id="container">
+            <div id="main-content">
+                <h1>Your Attention Is Required!!</h1>
+                <div class="poem" id="poem-container">
+                    <p>Roses are <span style="color: #ff6666;">red</span>, violets are blue,</p> 
+                    <p>Sugar is sweet, and so are you! 🌹</p>
+                    <p>On this day, the question is mine,</p>
+                    <p>Habiba Mariam, will you be my Valentine? ;)</p>
+                </div>
+
+                <div style="min-height: 100px; position: relative;">
+                    <button onclick="startQuiz()" class="btn-red">Yes, I will! 💖</button>
+                    <button onmouseover="moveNo(this)" onclick="moveNo(this)" class="btn-pink" id="no-btn">No 😡</button>
+                </div>
+
+                <button onclick="showNextPoem()" class="btn-pink">next one by poet abdla</button>
+                <button onclick="showReason()" class="btn-pink" style="background-color: #ff6699;">Why Me? 🤔</button>
+
+                <div id="reason-box">
+                    <p id="reason-display">Click the button for a reason! 😉</p>
+                </div>
+            </div>
+
+            <div id="quiz-container">
+                <h2 style="color: #ff4081;">NOT so FAST!</h2>
+                <p id="quiz-question">Question goes here</p>
+                <div id="quiz-options"></div>
+            </div>
+            
+            <br>
+            <a href="date.html" id="date-invite-btn">🎉 Open the Date Invitation! 💌</a>
+
+            <div id="timer-caption" style="margin-top: 40px; color: #ff4081; font-weight: bold;">
+                <p>tolerating u since..</p>
+            </div>
+
+            <div id="timer-container">
+                <div class="timer-unit"><span id="years">0</span><div class="timer-label">Years</div></div>
+                <div class="timer-unit"><span id="days">0</span><div class="timer-label">Days</div></div>
+                <div class="timer-unit"><span id="hours">0</span><div class="timer-label">Hours</div></div>
+                <div class="timer-unit"><span id="minutes">0</span><div class="timer-label">Mins</div></div>
+                <div class="timer-unit"><span id="seconds">0</span><div class="timer-label">Secs</div></div>
+            </div>
+
+            <iframe id="flower-frame" style="width:100%; height:300px; border:none;" src="flower.html"></iframe>
+        </div>
+    </div>
+
     <footer>
-        <p>designed with ❤️ by abdla</p>
+        <p>made with ❤️ by abdullah for his biba</p>
     </footer>
 
     <script>
         var clickCount = 0;
-
-        function askValentine() {
-            alert("I love you biba, You will always be my valentine 💖");
-            // You can customize this action to redirect to another page or perform any other action.
-        }
+        var reasonIndex = 0;
+        var currentQuestion = 0;
 
         var poems = [
-    "<p>Chocolates are brown, candies are blue,<br>You're sweeter than honey, and that's so true! 🍫<br>Today's the day, I'm making my plea,<br>Habiba Mariam, will you be with me?</p>",
-    "<p>Bili mar gaye razai mein, <br> Mein pagal apki judaye mein, <br>Machar pani mein tehar nahi sakta, <br>Abdullah Apke bagher reh nahi sakta ",
-    "<p>Cupcakes are yummy, ice creams divine,<br>Just like your smile, always on time! 🧁<br>So on this day, I'll make my wish,<br>Miss Mariam, will you be my dish?</p>",
-    "<p>Flowers are pretty, skies are bright,<br>Just like your laughter, such a delight! 💐<br>So here's my question, straight from my heart,<br>Miss biba, will you be my sweetheart?</p>"
-];
+            "<p>Chocolates are brown, candies are blue,<br>You're sweeter than honey, and that's so true! 🍫<br>Today's the day, I'm making my plea,<br>Habiba Mariam, will you be with me?</p>",
+            "<p>Bili mar gaye razai mein, <br> Mein pagal apki judaye mein, <br>Machar pani mein tehar nahi sakta, <br>Abdullah Apke bagher reh nahi sakta </p>",
+            "<p>Cupcakes are yummy, ice creams divine,<br>Just like your smile, always on time! 🧁<br>So on this day, I'll make my wish,<br>Miss Mariam, will you be my dish?</p>",
+            "<p>Flowers are pretty, skies are bright,<br>Just like your laughter, such a delight! 💐<br>So here's my question, straight from my heart,<br>Miss biba, will you be my sweetheart?</p>"
+        ];
 
+        var reasons = [
+            "because I'm the only one who can handle your ass for 7 years straight",
+            "because I already have the calendar invite ready (plz dont say no)",
+            "because who else is going to make you a custom website just to ask you out",
+            "because my heart only knows one name and its urs (and ur moms)",
+            "because ill cook for you(fine)",
+            "because i love you more than i love anything"
+        ];
 
-
-        var poemIndex = 0; // Track the index of the currently displayed poem
+        var quizData = [
+            {
+                q: "What year did u fall in love w me",
+                a: ["2018", "2019", "2020"],
+                correct: 1
+            },
+            {
+                q: "my fav username",
+                a: ["commermierda", "bibadotcom", "habibawtf"],
+                correct: 1 
+            },
+            {
+                q: "where u never took me",
+                a: ["Tuscany", "KFC", "Ranchers"],
+                correct: 2
+            }
+        ];
 
         function showNextPoem() {
             clickCount++;
-            if (clickCount === 4) {
-                alert("bas kar mein Shakespeare nahi hu");
-            }
-            poemIndex = (poemIndex + 1) % poems.length; // Move to the next poem or loop back to the first one if reached the end
-            document.getElementById("poem-container").innerHTML = poems[poemIndex]; // Update the HTML content with the next poem
+            if (clickCount === 4) { alert("Bas kar mein Shakespeare nahi hu! 😂"); }
+            var poemIndex = clickCount % poems.length;
+            document.getElementById("poem-container").innerHTML = poems[poemIndex]; 
         }
 
-        // Update the timer every second
-        var timerInterval = setInterval(updateTimer, 1000);
+        function showReason() {
+            document.getElementById("reason-box").style.display = "block";
+            document.getElementById("reason-display").innerText = reasons[reasonIndex];
+            reasonIndex = (reasonIndex + 1) % reasons.length;
+            document.getElementById("reason-box").scrollIntoView({ behavior: 'smooth' });
+        }
 
-        function updateTimer() {
-            // Calculate time since February 7, 2019
+        function startQuiz() {
+            document.getElementById("main-content").style.display = "none";
+            document.getElementById("quiz-container").style.display = "block";
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            var q = quizData[currentQuestion];
+            document.getElementById("quiz-question").innerText = q.q;
+            var optionsHtml = "";
+            for (var i = 0; i < q.a.length; i++) {
+                optionsHtml += `<button class="btn btn-pink btn-quiz" onclick="checkAnswer(${i})">${q.a[i]}</button>`;
+            }
+            document.getElementById("quiz-options").innerHTML = optionsHtml;
+        }
+
+        function checkAnswer(idx) {
+            if (idx === quizData[currentQuestion].correct) {
+                currentQuestion++;
+                if (currentQuestion < quizData.length) {
+                    loadQuestion();
+                } else {
+                    finishQuiz();
+                }
+            } else {
+                alert("WRONG! Try again, I know you know this! 😂");
+            }
+        }
+
+        function finishQuiz() {
+            document.getElementById("quiz-container").style.display = "none";
+            alert("I love you biba, You will always be my valentine 💖");
+            document.getElementById("date-invite-btn").style.display = "inline-block";
+            document.getElementById("no-btn").style.display = "none";
+        }
+
+        function moveNo(btn) {
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+
+        setInterval(function updateTimer() {
             var startDate = new Date("February 7, 2019").getTime();
             var now = new Date().getTime();
             var distance = now - startDate;
 
-            // Calculate days, hours, minutes, and seconds
-            var years = Math.floor(distance / (1000 * 60 * 60 * 24 * 365)); // Calculate years
-            var days = Math.floor((distance % (1000 * 60 * 60 * 24 * 365)) / (1000 * 60 * 60 * 24));
-            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            // Display the timer
-            document.getElementById("years").innerHTML = years;
-            document.getElementById("days").innerHTML = days;
-            document.getElementById("hours").innerHTML = hours;
-            document.getElementById("minutes").innerHTML = minutes;
-            document.getElementById("seconds").innerHTML = seconds;
-        }
+            document.getElementById("years").innerHTML = Math.floor(distance / (1000 * 60 * 60 * 24 * 365));
+            document.getElementById("days").innerHTML = Math.floor((distance % (1000 * 60 * 60 * 24 * 365)) / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerHTML = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("minutes").innerHTML = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("seconds").innerHTML = Math.floor((distance % (1000 * 60)) / 1000);
+        }, 1000);
     </script>
 </body>
 </html>

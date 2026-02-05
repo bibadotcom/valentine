@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Valentine's Date</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Arvo&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Arvo', cursive;
+            text-align: center;
+            background-color: #ffd6e4;
+            color: #333;
+            margin: 0;
+            padding-bottom: 120px;
+            overflow-x: hidden;
+        }
+        #header-bar {
+            background-color: #ff6699;
+            padding: 20px 0;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        #header-bar h2 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        #container {
+            margin-top: 40px;
+            padding: 20px;
+        }
+        .poster-card {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 102, 153, 0.2);
+            border: 5px dashed #ff6699;
+            max-width: 650px;
+            margin: 0 auto;
+            position: relative;
+        }
+        h1 { color: #ff0000; font-size: 32px; margin-bottom: 10px; }
+        .date-info { font-size: 20px; color: #ff4081; margin-bottom: 20px; }
+        
+        .selection-step { margin-top: 30px; display: none; animation: fadeIn 0.5s ease-in; }
+        #step-1 { display: block; }
+
+        .options-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .option-card {
+            width: 150px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        .option-card .visual {
+            width: 100%;
+            height: 200px;
+            background: #fff0f3;
+            border-radius: 15px;
+            border: 4px solid #ffccd5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px; 
+        }
+        .option-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 4px solid #ffccd5;
+        }
+        .option-card p { margin-top: 10px; font-size: 14px; font-weight: bold; color: #ff4081; }
+        
+        .option-card.selected .visual, .option-card.selected img {
+            border-color: #ff4081;
+            box-shadow: 0 0 20px #ff4081;
+        }
+        .option-card.selected::after {
+            content: '💖';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 24px;
+        }
+
+        .disclaimer {
+            background-color: #fff0f3;
+            border: 2px solid #ff4081;
+            border-radius: 15px;
+            padding: 10px;
+            margin: 20px auto;
+            max-width: 80%;
+            color: #ff0000;
+            font-weight: bold;
+        }
+
+        .btn-calendar {
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+            display: none;
+            margin: 20px auto;
+            transition: 0.3s;
+        }
+        .btn-calendar:active { transform: scale(0.9); }
+
+        /* Heart Burst Animation */
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            animation: floatUp 1.5s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        footer {
+            background-color: #ff6699;
+            padding: 15px;
+            color: white;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="header-bar">
+        <h2>IT'S A DATE! ❤️<br>📅 🎀 ✨</h2>
+    </div>
+
+    <div id="container">
+        <div class="poster-card">
+            <h1>Its a DATE 💌</h1>
+            <div class="date-info">
+                <p>🗓️ <strong>Feb 7th, 2026</strong></p>
+                <p>⏰ <strong>11:30 PM PKT</strong></p>
+                <p>📍 my heart <span style="font-size: 10px;">or lap ;)</span> </p>
+            </div>
+
+            <div class="selection-step" id="step-1">
+                <p><strong>Step 1: you can choose the movie today😳</strong></p>
+                <div class="options-grid">
+                    <div class="option-card" onclick="selectItem('movie', 'Ratatouille', this, 'step-2')">
+                        <img src="ratatouile.jpg" alt="Ratatouille">
+                        <p>Ratatouille 🐭</p>
+                    </div>
+                    <div class="option-card" onclick="selectItem('movie', 'Eternity', this, 'step-2')">
+                        <img src="eternity.jpg" alt="Eternity">
+                        <p>Eternity ✨</p>
+                    </div>
+                    <div class="option-card" onclick="selectItem('movie', 'How to Lose a Guy', this, 'step-2')">
+                        <img src="lostguy.jpg" alt="How to Lose a Guy">
+                        <p>How to Lose a Guy 👗</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="selection-step" id="step-2">
+                <p><strong>Step 2: Diner on me ;) 😋</strong></p>
+                <div class="options-grid">
+                    <div class="option-card" onclick="selectItem('food', 'Chinese', this, 'step-3')">
+                        <div class="visual">🥡</div>
+                        <p>Chinese</p>
+                    </div>
+                    <div class="option-card" onclick="selectItem('food', 'Pizza', this, 'step-3')">
+                        <div class="visual">🍕</div>
+                        <p>Pizza</p>
+                    </div>
+                    <div class="option-card" onclick="selectItem('food', 'Surprise Me', this, 'step-3')">
+                        <div class="visual">🎁</div>
+                        <p>Surprise Me</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="selection-step" id="step-3">
+                <p><strong>Step 3: Something meetha for my meethi 🍫</strong></p>
+                <div class="options-grid">
+                    <div class="option-card" onclick="selectItem('dessert', 'Lava Cake', this, 'step-4')">
+                        <div class="visual">🥮</div>
+                        <p>Lava Cake</p>
+                    </div>
+                    <div class="option-card" onclick="selectItem('dessert', 'Chocolate', this, 'step-4')">
+                        <div class="visual">🍫</div>
+                        <p>Chocolate</p>
+                    </div>
+                    <div class="option-card" onclick="selectItem('dessert', 'Surprise Me', this, 'step-4')">
+                        <div class="visual">🎁</div>
+                        <p>Surprise Me</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="selection-step" id="step-4">
+                <p><strong>Step 4: you must be thirsty cus i definitely am <span style="font-size: 10px;">for u ;)</span></strong></p>
+                <div class="options-grid">
+                    <div class="option-card" onclick="selectItem('drink', 'Coffee', this, 'final')">
+                        <div class="visual">☕</div>
+                        <p>Coffee</p>
+                    </div>
+                    <div class="option-card" onclick="selectItem('drink', 'Coffee', this, 'final')">
+                        <div class="visual">🥤</div>
+                        <p>Coffee (but cold) </p>
+                    </div>
+                    <div class="option-card" onclick="selectItem('drink', 'Coffee', this, 'final')">
+                        <div class="visual">🧋</div>
+                        <p>Who am i kidding</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="disclaimer">⚠️ MUST DRESS UP CUTE!! 😡</div>
+
+            <button id="cal-btn" onclick="triggerFinalAction(event)" class="btn btn-calendar">
+                📅 Add to Calendar - Action Item for Consultant GF
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <p>Project: Valentine 2026 | Manager: Abdullah | Deliverable: undivided attention<br>
+        <i>Note: Set OOO status</i></p>
+    </footer>
+
+    <script>
+        let selections = { movie: "", food: "", dessert: "", drink: "" };
+
+        function selectItem(type, val, element, nextStep) {
+            selections[type] = val;
+            element.parentElement.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+
+            if (nextStep === 'final') {
+                document.getElementById('cal-btn').style.display = "block";
+                document.getElementById('cal-btn').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                document.getElementById(nextStep).style.display = "block";
+                document.getElementById(nextStep).scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function triggerFinalAction(e) {
+            createHearts(e.clientX, e.clientY);
+            downloadCalendarInvite();
+        }
+
+        function createHearts(x, y) {
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.innerHTML = '💖';
+                heart.style.left = (x + (Math.random() - 0.5) * 100) + 'px';
+                heart.style.top = (y + (Math.random() - 0.5) * 100) + 'px';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1500);
+            }
+        }
+
+        function downloadCalendarInvite() {
+    // NST is UTC-3:30. 
+    // 3:00 PM NST = 18:30 UTC
+    
+    const icsData = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Abdla//Valentine Date//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:REQUEST", // Changed to REQUEST to trigger attendee notifications
+        "BEGIN:VEVENT",
+        "DTSTART:20260207T183000Z",
+        "DTEND:20260207T213000Z",
+        "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + "Z",
+        "ORGANIZER;CN=Abdullah:mailto:abdullahaqeel3001@hotmail.com",
+        "ATTENDEE;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE;CN=Biba:mailto:biba@example.com",
+        "ATTENDEE;ROLE=CHAIR;PARTSTAT=ACCEPTED;CN=Abdullah:mailto:abdullahaqeel3001@hotmail.com",
+        "SUMMARY:Valentine Date: " + selections.movie + " ❤️",
+        "DESCRIPTION:✨ RSVP ✨\\n\\nMain Course: " + selections.food + "\\nDessert: " + selections.dessert + "\\nDrink: " + selections.drink + "\\n\\nDress Code: extra cute",
+        "LOCATION:my heart or lap ;)",
+        "STATUS:CONFIRMED",
+        "SEQUENCE:0",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT30M",
+        "DESCRIPTION:Reminder: dressing up cute! 😡",
+        "ACTION:DISPLAY",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+    ].join("\n");
+
+    const base64Ics = btoa(unescape(encodeURIComponent(icsData)));
+    window.location.href = "data:text/calendar;base64," + base64Ics;
+    
+    setTimeout(() => { 
+        alert("ily fattie, can't wait for our date <3\n\nConfirmed: " + selections.food + " & " + selections.drink); 
+    }, 500);
+}
+    </script>
+</body>
+</html>
